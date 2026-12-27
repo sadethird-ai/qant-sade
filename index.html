@@ -1,568 +1,255 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Orbid Study — Learning Hub</title>
-  <style>
-    @font-face {
-      font-family: "Pearlington Fragrances";
-      src: url("Pearlington Fragrances.ttf") format("truetype");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "Pearlington Fragrances";
-      src: url("Pearlington Fragrances Bold.ttf") format("truetype");
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    :root {
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --mx: 50%;
-      --my: 25%;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      height: 100%;
-      background: #1f2b25 url("background.png") center / cover no-repeat;
-    }
-
-    body {
-      width: 100%;
-      min-height: 100%;
-      font-family: system-ui, -apple-system, sans-serif;
-      color: #fff;
-      background: transparent;
-      overflow-x: hidden;
-      overscroll-behavior: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .bg-layer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .bg-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-      transform: scale(1.03);
-      transition: transform 1.2s var(--ease);
-    }
-
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(
-        180deg,
-        rgba(15, 23, 42, 0.22) 0%,
-        rgba(15, 23, 42, 0.08) 50%,
-        rgba(15, 23, 42, 0.34) 100%
-      );
-    }
-
-    header, main {
-      position: relative;
-      z-index: 2;
-    }
-
-    .glass {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.2),
-        rgba(255, 255, 255, 0.06)
-      );
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.52);
-      transition:
-        transform 0.36s var(--ease),
-        background 0.32s var(--ease),
-        border-color 0.32s var(--ease),
-        box-shadow 0.36s var(--ease);
-    }
-
-    .glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        260px circle at var(--mx) var(--my),
-        rgba(255, 255, 255, 0.3),
-        transparent 65%
-      );
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s var(--ease);
-    }
-
-    .glass:hover::before { opacity: 1; }
-
-    header {
-      max-width: 980px;
-      width: calc(100% - 28px);
-      margin: 14px auto 0;
-      padding: 10px 18px;
-      border-radius: 999px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      animation: enterDown 0.7s var(--ease) both;
-    }
-
-    .brand {
-      font-weight: 700;
-      font-size: 1.08rem;
-      text-decoration: none;
-      color: #fff;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
-      transition: transform 0.25s var(--ease);
-    }
-
-    .brand:active { transform: scale(0.95); }
-
-    nav {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid transparent;
-      color: #fff;
-      font: inherit;
-      font-size: 0.86rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
-      transition: background 0.28s var(--ease), border-color 0.28s var(--ease), transform 0.22s var(--ease);
-    }
-
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.16); }
-    .nav-btn:active { transform: scale(0.95); }
-    .nav-btn.active {
-      background: rgba(255, 255, 255, 0.25);
-      border-color: rgba(255, 255, 255, 0.48);
-    }
-
-    main {
-      min-height: calc(100vh - 76px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      padding: 24px 18px 32px;
-      gap: 24px;
-    }
-
-    .hero {
-      max-width: 720px;
-      padding: 8px;
-      animation: enterUp 0.78s 0.08s var(--ease) both;
-    }
-
-    .pill {
-      display: inline-block;
-      border: none;
-      padding: 6px 15px;
-      border-radius: 999px;
-      font: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #fff;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-
-    .pill:hover { transform: translateY(-2px); }
-    .pill:active { transform: scale(0.96); }
-
-    .hero h1 {
-      font-family: "Pearlington Fragrances", Georgia, serif;
-      font-weight: 700;
-      font-size: clamp(2rem, 5.6vw, 3.5rem);
-      line-height: 1.08;
-      margin-bottom: 10px;
-      text-shadow: 0 2px 22px rgba(0, 0, 0, 0.48);
-      transition: opacity 0.26s var(--ease), transform 0.36s var(--ease);
-    }
-
-    .hero p {
-      font-size: clamp(0.92rem, 2vw, 1.04rem);
-      line-height: 1.48;
-      color: rgba(255, 255, 255, 0.96);
-      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5);
-      transition: opacity 0.26s var(--ease), transform 0.36s var(--ease);
-    }
-
-    .swap-out {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    .cta {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 10px 24px;
-      border-radius: 999px;
-      color: #fff;
-      font: inherit;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .cta:hover { transform: translateY(-2px); }
-    .cta:active { transform: scale(0.96); }
-
-    .card {
-      width: 100%;
-      max-width: 390px;
-      padding: 18px 20px;
-      border-radius: 22px;
-      text-align: left;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
-      animation: enterUp 0.85s 0.16s var(--ease) both;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.58);
-    }
-
-    .tag {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #d9f99d;
-      margin-bottom: 6px;
-    }
-
-    .card h2 { font-size: 1.15rem; margin-bottom: 2px; }
-    .sub { font-size: 0.86rem; opacity: 0.9; margin-bottom: 14px; }
-
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
-    }
-
-    .bar {
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
-      overflow: hidden;
-      margin-bottom: 14px;
-      cursor: pointer;
-    }
-
-    .fill {
-      width: 80%;
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #bef264, #84cc16);
-      transition: width 0.6s var(--ease);
-    }
-
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 0.84rem;
-      gap: 10px;
-    }
-
-    .actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .badge, .step-btn {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fff;
-      font: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.22s var(--ease), background 0.25s var(--ease);
-    }
-
-    .step-btn:hover { background: rgba(255, 255, 255, 0.3); }
-    .step-btn:active { transform: scale(0.92); }
-
-    @keyframes enterDown {
-      from { opacity: 0; transform: translateY(-14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes enterUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Landscape layout: side-by-side so everything + background stay visible */
-    @media (orientation: landscape) {
-      header {
-        margin: 8px auto 0;
-        padding: 7px 16px;
-      }
-
-      main {
-        min-height: calc(100vh - 58px);
-        flex-direction: row;
-        align-items: center;
-        justify-content: center;
-        text-align: left;
-        padding: 10px 24px 16px;
-        gap: 24px;
-        max-width: 980px;
-        margin: 0 auto;
-      }
-
-      .hero {
-        flex: 1.25;
-        padding: 4px 0;
-      }
-
-      .pill {
-        margin-bottom: 6px;
-        padding: 4px 12px;
-        font-size: 0.72rem;
-      }
-
-      .hero h1 {
-        font-size: clamp(1.5rem, 3.8vw, 2.35rem);
-        margin-bottom: 6px;
-      }
-
-      .hero p {
-        font-size: 0.86rem;
-      }
-
-      .cta {
-        margin-top: 10px;
-        padding: 8px 18px;
-        font-size: 0.84rem;
-      }
-
-      .card {
-        flex: 0.9;
-        max-width: 340px;
-        padding: 14px 16px;
-      }
-
-      .sub, .bar {
-        margin-bottom: 10px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRIX — Modern Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-layer" aria-hidden="true">
-    <img class="bg-img" id="bgImg" src="background.png" alt="" />
-  </div>
-  <div class="bg-overlay" aria-hidden="true"></div>
+  <!-- Scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <header class="glass">
-    <a class="brand" href="#study" data-mode="study">Orbid</a>
-    <nav aria-label="Learning sections">
-      <button class="nav-btn active" data-mode="study">Study</button>
-      <button class="nav-btn" data-mode="notes">Notes</button>
-      <button class="nav-btn" data-mode="flashcards">Cards</button>
-      <button class="nav-btn" data-mode="quiz">Quiz</button>
-    </nav>
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand" draggable="false">GRIX</a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features" data-nav="features" draggable="false">Features</a>
+        <a href="#metrics" data-nav="metrics" draggable="false">Performance</a>
+        <a href="#about" data-nav="about" draggable="false">About</a>
+        <a href="#contact" data-nav="contact" draggable="false">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-switch" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+          <span class="switch-art" aria-hidden="true">
+            <!-- Sun Icon -->
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" stroke-linecap="round" />
+            </svg>
+            <!-- Moon Icon -->
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </span>
+        </button>
+
+        <button id="menuToggle" class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
   </header>
 
+  <!-- Right-side Drawer + Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" hidden>
+    <div class="drawer-head">
+      <span class="drawer-title">GRIX</span>
+      <button id="drawerClose" class="drawer-close" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#features" draggable="false">Features</a>
+      <a href="#metrics" draggable="false">Performance</a>
+      <a href="#about" draggable="false">About</a>
+      <a href="#contact" draggable="false">Contact</a>
+    </nav>
+  </aside>
+
   <main>
-    <section class="hero">
-      <button class="pill glass" id="modePill" type="button">Study Hub</button>
-      <h1 id="heroTitle">Learn Concepts One Step at a Time</h1>
-      <p id="heroDesc">Read short lessons, test your recall, and track mastery across every chapter.</p>
-      <button class="cta glass" id="ctaBtn" type="button">Log Lesson Complete</button>
+    <!-- Hero with background.png + Responsive Moon / Sun Art -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+
+      <!-- Custom Theme Artwork (Moon in Dark Mode, Sun in Light Mode) -->
+      <div class="theme-art" aria-hidden="true">
+        <div class="celestial-wrap">
+          <!-- Dark Mode: Crescent Moon + Stars -->
+          <svg class="art-moon" viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="145" fill="rgba(147,197,253,0.12)" />
+            <path d="M 214 96 A 92 92 0 1 0 264 238 A 74 74 0 1 1 214 96 Z" fill="url(#moonBodyGrad)" />
+            <circle cx="72" cy="112" r="4" fill="#e0f2fe" />
+            <circle cx="292" cy="84" r="3" fill="#bae6fd" />
+            <circle cx="54" cy="236" r="3.5" fill="#93c5fd" />
+            <circle cx="306" cy="268" r="2.8" fill="#e0f2fe" />
+            <defs>
+              <linearGradient id="moonBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#93c5fd" />
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Light Mode: Radiant Sun + Rotating Rays -->
+          <svg class="art-sun" viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="150" fill="rgba(253,224,71,0.18)" />
+            <g class="sun-rays" stroke="#fbbf24" stroke-width="6" stroke-linecap="round" opacity="0.82">
+              <line x1="180" y1="24" x2="180" y2="62" />
+              <line x1="180" y1="298" x2="180" y2="336" />
+              <line x1="24" y1="180" x2="62" y2="180" />
+              <line x1="298" y1="180" x2="336" y2="180" />
+              <line x1="70" y1="70" x2="97" y2="97" />
+              <line x1="263" y1="263" x2="290" y2="290" />
+              <line x1="263" y1="97" x2="290" y2="70" />
+              <line x1="70" y1="290" x2="97" y2="263" />
+            </g>
+            <circle cx="180" cy="180" r="82" fill="url(#sunCoreGrad)" />
+            <defs>
+              <linearGradient id="sunCoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-spotlight" id="heroSpotlight" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="pill reveal">
+          <span class="pulse-dot"></span>
+          <span>GRIX v2.0 • Motion-First Web</span>
+        </div>
+
+        <h1 class="reveal" style="--delay: 80ms">
+          Crafted for <span class="gradient-text">speed</span> &amp; presence.
+        </h1>
+
+        <p class="subtitle reveal" style="--delay: 160ms">
+          A sleek, responsive experience built with semantic HTML, fluid CSS animations,
+          and zero-bloat JavaScript—framed over your custom <code>background.png</code>.
+        </p>
+
+        <div class="hero-actions reveal" style="--delay: 240ms">
+          <a href="#contact" class="btn btn-primary" draggable="false">Start a Project</a>
+          <a href="#features" class="btn btn-glass" draggable="false">Explore Features</a>
+        </div>
+      </div>
     </section>
 
-    <section class="card glass">
-      <div class="tag">● Learning Tracker</div>
-      <h2 id="cardTitle">Chapter Check</h2>
-      <p class="sub" id="cardSub">Tap + or the bar to update mastery</p>
-      <div class="bar-label"><span>MASTERY</span><span id="pctText">80%</span></div>
-      <div class="bar" id="barTrack" title="Tap to set mastery">
-        <div class="fill" id="barFill"></div>
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Capabilities</span>
+          <h2>Engineered to feel effortless</h2>
+          <p>Hover any card for subtle 3D depth and ambient glow.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card tilt-card reveal" style="--delay: 60ms">
+            <div class="card-glow"></div>
+            <div class="icon-badge">01</div>
+            <h3>Fluid Motion</h3>
+            <p>GPU-composited transitions, Ken Burns hero drift, and scroll reveals that respect reduced motion.</p>
+          </article>
+
+          <article class="card tilt-card reveal" style="--delay: 140ms">
+            <div class="card-glow"></div>
+            <div class="icon-badge">02</div>
+            <h3>Glass &amp; Depth</h3>
+            <p>Layered translucency, crisp borders, and adaptive overlays that keep <code>background.png</code> sharp.</p>
+          </article>
+
+          <article class="card tilt-card reveal" style="--delay: 220ms">
+            <div class="card-glow"></div>
+            <div class="icon-badge">03</div>
+            <h3>Sun &amp; Moon Art</h3>
+            <p>Dedicated moonlit and solar artwork with automatic theme persistence.</p>
+          </article>
+        </div>
       </div>
-      <div class="footer">
+    </section>
+
+    <!-- Metrics -->
+    <section id="metrics" class="section section-alt">
+      <div class="container">
+        <div class="metrics-grid">
+          <div class="metric reveal">
+            <span class="metric-value" data-target="60" data-suffix="fps">0</span>
+            <span class="metric-label">Target Frame Rate</span>
+          </div>
+          <div class="metric reveal" style="--delay: 90ms">
+            <span class="metric-value" data-target="0" data-suffix=" KB">0</span>
+            <span class="metric-label">JS Frameworks Required</span>
+          </div>
+          <div class="metric reveal" style="--delay: 180ms">
+            <span class="metric-value" data-target="100" data-suffix="%">0</span>
+            <span class="metric-label">Responsive Grid</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container about-panel reveal">
         <div>
-          <strong id="statusText">On Track</strong><br />
-          <small id="metaText">Self-Paced Study • Active Recall</small>
+          <span class="eyebrow">About GRIX</span>
+          <h2>Your image, elevated.</h2>
+          <p>
+            Place <code>background.png</code> next to your HTML, CSS, and JS files. The hero
+            blends it with custom moon/sun art, parallax drift, and a spotlight mask.
+          </p>
         </div>
-        <div class="actions">
-          <button class="step-btn" id="minusBtn" type="button" aria-label="Decrease completed lessons">−</button>
-          <span class="badge" id="scoreBadge">4 / 5</span>
-          <button class="step-btn" id="plusBtn" type="button" aria-label="Increase completed lessons">+</button>
+        <a href="#contact" class="btn btn-primary" draggable="false">Get in Touch</a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let’s build something sharp</h2>
+          <p>Instant client-side validation with toast confirmation.</p>
         </div>
+
+        <form id="contactForm" class="form reveal" style="--delay: 100ms" novalidate>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Alex Rivera" required />
+              <small class="error" data-for="name"></small>
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="alex@example.com" required />
+              <small class="error" data-for="email"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us about your idea..." required></textarea>
+            <small class="error" data-for="message"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <script>
-    const modes = {
-      study: {
-        pill: "Study Hub",
-        title: "Learn Concepts One Step at a Time",
-        desc: "Read short lessons, test your recall, and track mastery across every chapter.",
-        cta: "Log Lesson Complete",
-        cardTitle: "Chapter Check",
-        cardSub: "Tap + or the bar to update mastery",
-        meta: "Self-Paced Study • Active Recall"
-      },
-      notes: {
-        pill: "Study Notes",
-        title: "Distill Chapters Into Clear Ideas",
-        desc: "Keep definitions, rules, and worked examples organized for fast review.",
-        cta: "Mark Note Reviewed",
-        cardTitle: "Summary Sheet",
-        cardSub: "Core definitions ready to scan",
-        meta: "Notebook • Key Takeaways"
-      },
-      flashcards: {
-        pill: "Flashcards",
-        title: "Build Recall With Spaced Prompts",
-        desc: "Flip through terms and formulas until every answer comes effortlessly.",
-        cta: "Count Deck Pass",
-        cardTitle: "Recall Deck",
-        cardSub: "Focus on missed cards first",
-        meta: "Spaced Practice • Memory"
-      },
-      quiz: {
-        pill: "Practice Quiz",
-        title: "Check Understanding Before Exams",
-        desc: "Answer quick questions, spot weak spots early, and raise your readiness score.",
-        cta: "Submit Practice Win",
-        cardTitle: "Readiness Check",
-        cardSub: "Instant progress feedback",
-        meta: "Timed Check • Mastery"
-      }
-    };
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> GRIX. All rights reserved.</span>
+      <a href="#hero" draggable="false">Back to top &uarr;</a>
+    </div>
+  </footer>
 
-    const order = Object.keys(modes);
-    let modeIndex = 0;
-    let score = 4;
-    const total = 5;
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    const navBtns = [...document.querySelectorAll(".nav-btn")];
-    const modePill = document.getElementById("modePill");
-    const heroTitle = document.getElementById("heroTitle");
-    const heroDesc = document.getElementById("heroDesc");
-    const ctaBtn = document.getElementById("ctaBtn");
-    const cardTitle = document.getElementById("cardTitle");
-    const cardSub = document.getElementById("cardSub");
-    const metaText = document.getElementById("metaText");
-    const pctText = document.getElementById("pctText");
-    const barFill = document.getElementById("barFill");
-    const scoreBadge = document.getElementById("scoreBadge");
-    const statusText = document.getElementById("statusText");
-    const bgImg = document.getElementById("bgImg");
-
-    function setMode(key) {
-      const m = modes[key];
-      if (!m) return;
-      modeIndex = order.indexOf(key);
-      navBtns.forEach((b) => b.classList.toggle("active", b.dataset.mode === key));
-
-      [heroTitle, heroDesc].forEach((el) => el.classList.add("swap-out"));
-      bgImg.style.transform = `scale(${1.03 + modeIndex * 0.012})`;
-      setTimeout(() => {
-        modePill.textContent = m.pill;
-        heroTitle.textContent = m.title;
-        heroDesc.textContent = m.desc;
-        ctaBtn.textContent = m.cta;
-        cardTitle.textContent = m.cardTitle;
-        cardSub.textContent = m.cardSub;
-        metaText.textContent = m.meta;
-        [heroTitle, heroDesc].forEach((el) => el.classList.remove("swap-out"));
-      }, 160);
-    }
-
-    function renderScore() {
-      const pct = Math.round((score / total) * 100);
-      pctText.textContent = `${pct}%`;
-      barFill.style.width = `${pct}%`;
-      scoreBadge.textContent = `${score} / ${total}`;
-      statusText.textContent = score === total ? "Mastered" : score >= 3 ? "On Track" : "Needs Review";
-    }
-
-    navBtns.forEach((btn) => btn.addEventListener("click", () => setMode(btn.dataset.mode)));
-    modePill.addEventListener("click", () => setMode(order[(modeIndex + 1) % order.length]));
-    ctaBtn.addEventListener("click", () => {
-      score = score < total ? score + 1 : 1;
-      renderScore();
-    });
-
-    document.getElementById("plusBtn").addEventListener("click", () => {
-      if (score < total) { score += 1; renderScore(); }
-    });
-    document.getElementById("minusBtn").addEventListener("click", () => {
-      if (score > 0) { score -= 1; renderScore(); }
-    });
-    document.getElementById("barTrack").addEventListener("click", (e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      score = Math.round(ratio * total);
-      renderScore();
-    });
-
-    function updateSheen(clientX, clientY) {
-      document.documentElement.style.setProperty("--mx", `${clientX}px`);
-      document.documentElement.style.setProperty("--my", `${clientY}px`);
-    }
-
-    window.addEventListener("pointermove", (e) => updateSheen(e.clientX, e.clientY), { passive: true });
-    window.addEventListener("pointerdown", (e) => updateSheen(e.clientX, e.clientY), { passive: true });
-
-    renderScore();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
